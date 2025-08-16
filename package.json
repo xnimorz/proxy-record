@@ -1,0 +1,50 @@
+{
+  "name": "proxy-record",
+  "version": "1.0.0",
+  "description": "Lightweight reactive Proxy-based state for TypeScript. Plain objects wrapper with automatic change tracking, nested reactivity, and parent–child update propagation.",
+  "source": "src/index.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.module.js",
+  "esmodule": "dist/index.mjs",
+  "umd:main": "dist/index.umd.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "module": "./dist/index.module.js",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build-only": "rm -rf ./dist/*; microbundle build --entry src/index.ts --name proxy-record --tsconfig tsconfig.json",
+    "build": "bun test && bun run build-only",
+    "prepublishOnly": "bun run build"
+  },
+  "engines": {
+    "node": ">= 6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://github.com/xnimorz/proxy-record.git"
+  },
+  "keywords": [
+    "proxy",
+    "state",
+    "state-management"
+  ],
+  "author": "Nik (nik@xnim.me)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/xnimorz/proxy-record/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "homepage": "https://github.com/xnimorz/proxy-record#readme",
+  "devDependencies": {
+    "microbundle": "^0.15.1",
+    "typescript": "^5.9.2"
+  }
+}
